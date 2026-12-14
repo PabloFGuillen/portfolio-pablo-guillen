@@ -165,7 +165,7 @@ function photosForView() {
   return folders.flatMap((folder) => (collections[folder] ?? []).map((filename) => ({
     folder,
     filename,
-    title: folder
+    title: folder === "Resto" ? "Unclassifed" : folder
   })));
 }
 
@@ -185,7 +185,7 @@ function renderGallery() {
     galleryTitle.textContent = "No Photos, Please";
     galleryKicker.innerHTML = 'Serie seleccionada <span class="eyebrow-dot"></span> 01 / 02';
   } else {
-    galleryTitle.textContent = activeFilter === "all" ? "Calle y proyectos" : activeFilter;
+    galleryTitle.textContent = activeFilter === "all" ? "Calle y proyectos" : activeFilter === "Resto" ? "Unclassifed" : activeFilter;
     galleryKicker.innerHTML = 'En la calle <span class="eyebrow-dot"></span> 02 / 02';
   }
 
