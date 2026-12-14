@@ -154,7 +154,7 @@ function imagePath(folder, filename) {
 
 function photosForView() {
   if (activeView === "authorial") {
-    return collections["No Photos, Please"].map((filename) => ({
+    return (collections["No Photos, Please"] ?? []).map((filename) => ({
       folder: "No Photos, Please",
       filename,
       title: "No Photos, Please"
@@ -162,7 +162,7 @@ function photosForView() {
   }
 
   const folders = activeFilter === "all" ? ["Filandorra", "Vendimia", "Vivienda", "Resto", "Rastro", "Bodegones"] : [activeFilter];
-  return folders.flatMap((folder) => collections[folder].map((filename) => ({
+  return folders.flatMap((folder) => (collections[folder] ?? []).map((filename) => ({
     folder,
     filename,
     title: folder
