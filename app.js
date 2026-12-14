@@ -78,6 +78,31 @@ const collections = {
     "IMG_6170.jpg",
     "IMG_6201.jpg",
     "IMG_7602.jpg"
+  ],
+  Rastro: [
+    "IMG_6974.jpg",
+    "IMG_6977.jpg",
+    "IMG_6978.jpg",
+    "IMG_6980.jpg",
+    "IMG_6983.jpg",
+    "IMG_6986.jpg",
+    "IMG_6987.jpg",
+    "IMG_6990.jpg",
+    "IMG_6991.jpg",
+    "IMG_6996.jpg",
+    "IMG_6998 (3).jpg"
+  ],
+  Bodegones: [
+    "IMG_6139.jpg",
+    "IMG_6170.jpg",
+    "IMG_6708.jpg",
+    "IMG_6710.jpg",
+    "IMG_6722.jpg",
+    "IMG_6797.jpg",
+    "IMG_6978.jpg",
+    "IMG_6983.jpg",
+    "IMG_6991.jpg",
+    "IMG_6998 (3).jpg"
   ]
 };
 
@@ -95,6 +120,12 @@ const seriesDescriptions = {
   ],
   Vivienda: [
     "Fotos hechas durante las huelgas por las crisis de la vivienda en España."
+  ],
+  Rastro: [
+    "El Rastro de Madrid es casi un evento cultural. Todos los domingos, miles de personas acuden a Tirso de Molina a comprar ropa de segunda mano, intercambiar cromos, ver antigüedades y pasar la mañana. Aquí, dejo una colección hechas esos mismos domingos."
+  ],
+  Bodegones: [
+    "Esta serie recoge todas las fotos que hago a los distintos objetos que veo por Madrid en mis caminatas. La capital esta plagada de estas. Somos consumistas, y llenamos el espacio con nuestras \"consumiciones\""
   ]
 };
 
@@ -130,7 +161,7 @@ function photosForView() {
     }));
   }
 
-  const folders = activeFilter === "all" ? ["Filandorra", "Vendimia", "Vivienda", "Resto"] : [activeFilter];
+  const folders = activeFilter === "all" ? ["Filandorra", "Vendimia", "Vivienda", "Resto", "Rastro", "Bodegones"] : [activeFilter];
   return folders.flatMap((folder) => collections[folder].map((filename) => ({
     folder,
     filename,
@@ -241,6 +272,7 @@ lightbox.addEventListener("click", (event) => {
 lightbox.addEventListener("close", () => previouslyFocused?.focus());
 document.addEventListener("keydown", (event) => {
   if (!lightbox.open) return;
+  if (event.key === "Escape") closeLightbox();
   if (event.key === "ArrowRight") showPhoto(activePhotoIndex + 1);
   if (event.key === "ArrowLeft") showPhoto(activePhotoIndex - 1);
 });
